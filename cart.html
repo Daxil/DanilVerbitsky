@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДАНЯ ВЕРБИЦКИЙ</title>
+    <script>
+        if (!sessionStorage.getItem('preloaderShown')) {
+            sessionStorage.setItem('preloaderShown', 'true');
+            window.location.href = 'loading.html';
+        }
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <header>
+      <nav class="navbar navbar-light">
+          <div class="container-fluid">
+              <a class="navbar-brand" href="index.html">даня вербицкий</a>
+              <a class="cart ms-auto" href="cart.html">
+                  <img src="css/cart.png" class="cart-ico" alt="Корзина">
+                  <span class="cart-count" id="cartCount">0</span>
+              </a>
+          </div>
+      </nav>
+    </header>
+
+    <main class="container my-5">
+        <h2 class="page-title">Корзина</h2>
+
+        <div class="row">
+
+            <div class="col-md-8">
+                <div class="cart-items" id="cartItems">
+
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="checkout-section">
+                    <h3>Контактная информация</h3>
+                    <div class="form-group">
+                        <input type="email" class="form-control" id="email" placeholder="Email адрес">
+                    </div>
+
+                    <h3>Адрес доставки</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="firstName" placeholder="Имя">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="lastName" placeholder="Фамилия">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="address" placeholder="Адрес">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="city" placeholder="Город">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="zip" placeholder="Почтовый индекс">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <select class="form-control" id="country">
+                            <option value="">Выберите страну</option>
+                            <option value="ru">Россия</option>
+                            <option value="kz">Казахстан</option>
+                            <option value="by">Беларусь</option>
+                            <option value="ua">Украина</option>
+                        </select>
+                    </div>
+
+                    <h3>Способы оплаты</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <input type="radio" id="card" name="payment" value="card" checked>
+                            <label for="card">Банковская карта</label>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" id="paypal" name="payment" value="paypal">
+                            <label for="paypal">PayPal</label>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" id="cash" name="payment" value="cash">
+                            <label for="cash">Наличные при получении</label>
+                        </div>
+                    </div>
+
+                    <div class="order-summary">
+                        <h3>Сводка заказа</h3>
+                        <div class="summary-item"><span>Промежуточный итог</span><span id="subtotal">0.00</span></div>
+                        <div class="summary-item"><span>Доставка</span><span>Рассчитывается на следующем шаге</span></div>
+                        <div class="summary-item total"><span>Итого</span><span id="total">0.00</span></div>
+                    </div>
+
+                    <button class="checkout-btn" id="checkoutBtn">
+                        Перейти к оплате
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

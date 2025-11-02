@@ -1,0 +1,607 @@
+@font-face {
+    font-family: "GrishenkoOpiyatNbp";
+    src: url("GrishenkoOpiyatNbp.ttf");
+}
+/* Стили для выбора размера */
+.size-selector {
+    margin-bottom: 20px;
+}
+
+.size-options {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.size-option {
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid #ddd !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    font-size: 0.7rem !important;
+    background: white !important;
+    color: black !important;
+}
+
+.size-option:hover {
+    border-color: #000 !important;
+}
+
+.size-option.selected {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-color: #000 !important;
+}
+
+.size-error {
+    color: #ff0000;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none;
+}
+/* Скрытие скроллбара */
+.element::-webkit-scrollbar { width: 0; }
+.element { -ms-overflow-style: none; }
+.element { overflow: -moz-scrollbars-none; }
+
+.product-container {
+    font-family: "GrishenkoOpiyatNbp";
+    min-height: 100vh;
+    padding: 0;
+    position: fixed;
+}
+
+.brand-name {
+    margin-left: -200px;
+    font-family: "GrishenkoOpiyatNbp", sans-serif;
+    color: #000;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: left;
+    padding: 1.3rem;
+    margin: 0;
+    font-weight: 400;
+    border: none;
+    text-decoration: none;
+}
+
+.brand-name:hover {
+    font-family: "GrishenkoOpiyatNbp", sans-serif;
+    color: #000;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: left;
+    padding: 1.3rem;
+    margin: 0;
+    font-weight: 400;
+    border: none;
+    text-decoration: none;
+}
+
+.image-gallery {
+    height: 100vh;
+    overflow-y: auto;
+    position: sticky;
+    top: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 100px; /* Сдвигаем контейнер на 120px вниз */
+}
+
+.image-gallery::-webkit-scrollbar {
+    display: none;
+}
+
+.image-gallery img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    margin-bottom: 0px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    border-radius: 4px;
+    margin-top: -80px; /* Компенсируем padding контейнера, сдвигая изображение на 120px вверх */
+}
+
+.image-gallery img:hover {
+    transform: none;
+}
+
+.image-gallery img.active {
+    border: none;
+}
+
+.product-info {
+    padding: 40px 20px;
+    height: 100vh;
+    overflow-y: auto;
+    overflow: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.product-info::-webkit-scrollbar {
+    display: none;
+}
+
+.product-title {
+    font-size: .7rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.product-price {
+    font-size: .7rem;
+    font-weight: 400;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+.product-description {
+    margin-bottom: 30px;
+    line-height: 1.6;
+    color: #666;
+    font-size: .7rem;
+}
+
+.add-to-cart-btn {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    font-size: .7rem;
+    border-radius: 0;
+    margin-bottom: 30px;
+    width: 100%;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #333;
+    transform: translateY(-2px);
+}
+
+.add-to-cart-btn:active {
+    transform: translateY(0);
+}
+
+.preorder-badge {
+    background-color: #000;
+    color: #fff;
+    padding: 8px 15px;
+    font-size: .7rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.product-details {
+    margin-bottom: 30px;
+    font-size: .7rem;
+}
+
+.product-details h4 {
+    font-size: .7rem;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+.product-details ul {
+    list-style: none;
+    padding: 0;
+}
+
+.product-details li {
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+    color: #555;
+}
+
+.product-details li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #000;
+    font-weight: bold;
+}
+
+.product-features {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+}
+
+.product-features h4 {
+    font-size: .7rem;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+.feature-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.feature-tag {
+    background-color: #000;
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+}
+
+.main-image {
+    display: none;
+}
+
+/* Стили для модального окна с увеличенным изображением */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.image-modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    width: auto;
+    height: auto;
+    cursor: zoom-in;
+}
+
+.modal-content.zoomed {
+    transform: scale(1.5);
+    cursor: grab;
+}
+
+.modal-content.zoomed:active {
+    cursor: grabbing;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10001;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+    background: none;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close-modal:hover {
+    opacity: 1;
+}
+
+/* Индикатор текущего изображения */
+.image-counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: .7rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 8px 20px;
+    border-radius: 25px;
+    backdrop-filter: blur(5px);
+}
+
+/* Навигационные стрелки */
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    font-size: 50px;
+    cursor: pointer;
+    z-index: 10001;
+    opacity: 0.8;
+    padding: 20px;
+    transition: all 0.3s ease;
+    background: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-arrow:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.arrow-left {
+    left: 20px;
+}
+
+.arrow-right {
+    right: 20px;
+}
+
+/* Корзина в левом нижнем углу */
+.cart-bottom-left {
+    position: fixed;
+    left:0;
+    bottom: 20px;
+    z-index: 1000;
+}
+
+.cart-ico {
+    width: 24px;
+    filter: invert(0);
+}
+
+.cart-count {
+    position: absolute;
+    top: 20px;
+    right: 2px;
+    background-color: #000;
+    color: #fff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "GrishenkoOpiyatNbp", sans-serif;
+    font-weight: 400;
+}
+
+/* Мобильная версия - фото на весь экран */
+@media (max-width: 992px) {
+    .product-container {
+        position: relative;
+        min-height: auto;
+    }
+
+    .image-gallery {
+        height: auto;
+        position: relative;
+        padding-right: 0;
+        margin-bottom: 0;
+        max-height: none;
+        overflow-y: visible;
+        justify-content: flex-start;
+        padding-top: 60px; /* Уменьшаем отступ для мобильных */
+    }
+
+    .image-gallery img {
+        width: 100%;
+        height: auto;
+        margin-bottom: 0;
+        cursor: pointer;
+        max-height: 50vh;
+        margin-top: -60px; /* Компенсируем отступ для мобильных */
+    }
+
+    .product-info {
+        padding: 30px 20px;
+        height: auto;
+        overflow-y: visible;
+    }
+
+    .product-title {
+        font-size: .7rem;
+    }
+
+    .product-price {
+        font-size: .7rem;
+    }
+
+    /* Модальное окно для мобильных */
+    .image-modal {
+        padding: 10px;
+    }
+
+    .modal-content {
+        max-width: 100vw;
+        max-height: 100vh;
+    }
+
+    .close-modal {
+        top: 15px;
+        right: 15px;
+        font-size: 30px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .nav-arrow {
+        font-size: 35px;
+        padding: 15px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .arrow-left {
+        left: 10px;
+    }
+
+    .arrow-right {
+        right: 10px;
+    }
+
+    .image-counter {
+        bottom: 15px;
+        font-size: 0.9rem;
+        padding: 6px 15px;
+    }
+
+    .modal-content.zoomed {
+        transform: scale(1.2);
+    }
+}
+
+@media (max-width: 768px) {
+    .product-title {
+        font-size: .7rem;
+    }
+.brand-name{
+  font-size: 1rem;
+}
+    .product-price {
+        font-size: .7rem;
+    }
+
+    .add-to-cart-btn {
+        padding: 12px 30px;
+        font-size: .7rem;
+    }
+
+    .product-info {
+        padding: 20px 15px;
+    }
+
+    /* Улучшенное модальное окно для маленьких экранов */
+    .image-modal {
+        padding: 5px;
+    }
+
+    .close-modal {
+        top: 10px;
+        right: 10px;
+        font-size: 25px;
+        width: 35px;
+        height: 35px;
+    }
+
+    .nav-arrow {
+        font-size: 25px;
+        padding: 10px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .arrow-left {
+        left: 5px;
+    }
+
+    .arrow-right {
+        right: 5px;
+    }
+
+    .image-counter {
+        bottom: 10px;
+        font-size: 0.7rem;
+        padding: 5px 12px;
+    }
+}
+
+/* Портретная ориентация на мобильных */
+@media (max-width: 992px) and (orientation: portrait) {
+    .image-gallery {
+        height: 60vh;
+        overflow-y: auto;
+        padding-top: 30px; /* Уменьшаем отступ для портретной ориентации */
+    }
+
+    .image-gallery img {
+        margin-top: -30px; /* Компенсируем отступ для портретной ориентации */
+    }
+
+    .modal-content {
+        max-width: 95vw;
+        max-height: 80vh;
+    }
+}
+
+/* Ландшафтная ориентация на мобильных */
+@media (max-width: 992px) and (orientation: landscape) {
+    .image-gallery {
+        height: 80vh;
+        padding-top: 40px; /* Уменьшаем отступ для ландшафтной ориентации */
+    }
+
+    .image-gallery img {
+        margin-top: -40px; /* Компенсируем отступ для ландшафтной ориентации */
+    }
+
+    .product-info {
+        height: 80vh;
+        overflow-y: auto;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Улучшенная прокрутка для мобильных */
+.image-gallery {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Предотвращение выделения текста при касании */
+.image-gallery img {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Оптимизация для быстрой загрузки изображений */
+.image-gallery img[loading="lazy"] {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-gallery img[loading="lazy"].loaded {
+    opacity: 1;
+}

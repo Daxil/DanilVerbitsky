@@ -1,0 +1,104 @@
+body {
+    background-color: white;
+    color: black;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.loading-container {
+  pointer-events: none;
+  user-select: none; /* Стандарт */
+-webkit-user-select: none; /* Safari */
+-ms-user-select: none; /* Internet Explorer/Edge */
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.console-output {
+    background-color: white;
+    padding: 20px;
+    border: none;
+    border-radius: 5px;
+    height: 300px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    width: 100%;
+    overflow-y: auto;
+}
+
+.console-output::-webkit-scrollbar {
+    width: 8px;
+}
+
+.console-output::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.console-output::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.console-output::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+.loading-text{
+  color:white;
+  pointer-events: none;
+  user-select: none; /* Стандарт */
+-webkit-user-select: none; /* Safari */
+-ms-user-select: none; /* Internet Explorer/Edge */
+}
+.console-line {
+    margin-bottom: 5px;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+    text-align: left;
+    width: 100%;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.console-command {
+    color: green;
+}
+
+.console-path {
+    color: black;
+    font-weight: bold;
+}
+
+.console-file {
+    color: #0066cc;
+}
+
+.console-success {
+    color: green;
+    font-weight: bold;
+}
+
+.console-error {
+    color: red;
+    font-weight: bold;
+}
+
+.console-warning {
+    color: orange;
+    font-weight: bold;
+}
+
+.console-info {
+    color: #666;
+}

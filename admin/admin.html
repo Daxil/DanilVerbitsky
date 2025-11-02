@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - ДАНЯ ВЕРБИЦКИЙ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .admin-header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .product-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .products-list {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .image-preview {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .image-preview img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            position: relative;
+        }
+        .image-preview .remove-image {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+        .upload-area:hover {
+            border-color: #007bff;
+            background-color: #f8f9ff;
+        }
+        .upload-area.dragover {
+            border-color: #007bff;
+            background-color: #e7f1ff;
+        }
+        .upload-icon {
+            font-size: 48px;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+        .btn-group-sm {
+            margin-top: 10px;
+        }
+        .alert {
+            margin-top: 20px;
+        }
+        .image-container {
+            position: relative;
+            display: inline-block;
+        }
+        .progress {
+            height: 8px;
+            margin-top: 10px;
+        }
+        .uploaded-images {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1 class="mb-4">Админ-панель - ДАНЯ ВЕРБИЦКИЙ</h1>
+            <p class="text-muted">Управление товарами магазина</p>
+        </div>
+
+        <div class="product-form">
+            <h3 class="mb-4">Добавить/Редактировать товар</h3>
+            <form id="productForm">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="productId">ID товара:</label>
+                            <input type="number" class="form-control" id="productId" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productName">Название товара:</label>
+                            <input type="text" class="form-control" id="productName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productPrice">Цена (руб.):</label>
+                            <input type="number" class="form-control" id="productPrice" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productCollection">Коллекция:</label>
+                            <input type="text" class="form-control" id="productCollection" required>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="inStock">В наличии (шт.):</label>
+                            <input type="number" class="form-control" id="inStock" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="total">Всего произведено (шт.):</label>
+                            <input type="number" class="form-control" id="total" required>
+                        </div>
+
+                        <div class="form-group form-check">
+                            <input type="checkbox" class="form-check-input" id="preorder">
+                            <label class="form-check-label" for="preorder">Предзаказ</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Описание товара:</label>
+                    <textarea class="form-control" id="productDescription" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Загрузка изображений:</label>
+
+                    <!-- Область для drag & drop -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📁</div>
+                        <h5>Перетащите изображения сюда</h5>
+                        <p class="text-muted">или</p>
+                        <button type="button" class="btn btn-outline-primary" id="browseButton">
+                            Выберите файлы
+                        </button>
+                        <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+                    </div>
+
+                    <!-- Прогресс бар -->
+                    <div class="progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Загруженные изображения -->
+                    <div class="uploaded-images">
+                        <div class="image-preview" id="uploadedImages"></div>
+                    </div>
+
+                    <!-- Поле для URL изображений -->
+                    <label for="productImages" class="mt-3">Или укажите URL изображений (через запятую):</label>
+                    <textarea class="form-control" id="productImages" rows="2" placeholder="photo/1-01.png, photo/1-02.png"></textarea>
+                    <div class="image-preview" id="urlImagesPreview"></div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <button type="button" class="btn btn-secondary me-md-2" id="clearForm">Очистить форму</button>
+                    <button type="submit" class="btn btn-primary">Сохранить товар</button>
+                </div>
+            </form>
+
+            <div class="alert alert-success mt-3" id="successAlert" style="display: none;">
+                Товар успешно сохранен!
+            </div>
+        </div>
+
+        <div class="products-list">
+            <h3 class="mb-4">Список товаров</h3>
+            <div id="productsList">
+                <!-- Товары будут загружены здесь -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Массив для хранения загруженных изображений
+        let uploadedImages = [];
+        let currentEditId = null;
+
+        // Инициализация загрузки файлов
+        function initFileUpload() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const browseButton = document.getElementById('browseButton');
+            const uploadProgress = document.getElementById('uploadProgress');
+            const progressBar = uploadProgress.querySelector('.progress-bar');
+
+            // Обработчик клика по области загрузки
+            uploadArea.addEventListener('click', () => fileInput.click());
+            browseButton.addEventListener('click', () => fileInput.click());
+
+            // Обработчик выбора файлов
+            fileInput.addEventListener('change', handleFileSelect);
+
+            // Обработчики drag & drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                handleFiles(files);
+            });
+        }
+
+        // Обработчик выбора файлов
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            handleFiles(files);
+        }
+
+        // Обработка файлов
+        function handleFiles(files) {
+            const totalFiles = files.length;
+            let processedFiles = 0;
+
+            document.getElementById('uploadProgress').style.display = 'block';
+            const progressBar = document.querySelector('.progress-bar');
+
+            Array.from(files).forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+
+                    reader.onload = (e) => {
+                        const imageData = {
+                            name: file.name,
+                            data: e.target.result,
+                            url: URL.createObjectURL(file)
+                        };
+
+                        uploadedImages.push(imageData);
+                        displayUploadedImage(imageData);
+
+                        processedFiles++;
+                        const progress = (processedFiles / totalFiles) * 100;
+                        progressBar.style.width = progress + '%';
+
+                        if (processedFiles === totalFiles) {
+                            setTimeout(() => {
+                                document.getElementById('uploadProgress').style.display = 'none';
+                                progressBar.style.width = '0%';
+                            }, 500);
+                        }
+                    };
+
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Отображение загруженного изображения
+        function displayUploadedImage(imageData) {
+            const container = document.getElementById('uploadedImages');
+            const imageContainer = document.createElement('div');
+            imageContainer.className = 'image-container';
+
+            imageContainer.innerHTML = `
+                <img src="${imageData.url}" alt="${imageData.name}">
+                <button type="button" class="remove-image" onclick="removeUploadedImage('${imageData.url}')">×</button>
+            `;
+
+            container.appendChild(imageContainer);
+        }
+
+        // Удаление загруженного изображения
+        function removeUploadedImage(imageUrl) {
+            uploadedImages = uploadedImages.filter(img => img.url !== imageUrl);
+            updateUploadedImagesDisplay();
+        }
+
+        // Обновление отображения загруженных изображений
+        function updateUploadedImagesDisplay() {
+            const container = document.getElementById('uploadedImages');
+            container.innerHTML = '';
+
+            uploadedImages.forEach(imageData => {
+                const imageContainer = document.createElement('div');
+                imageContainer.className = 'image-container';
+
+                imageContainer.innerHTML = `
+                    <img src="${imageData.url}" alt="${imageData.name}">
+                    <button type="button" class="remove-image" onclick="removeUploadedImage('${imageData.url}')">×</button>
+                `;
+
+                container.appendChild(imageContainer);
+            });
+        }
+
+        // Сохранение изображений в localStorage
+        function saveImagesToStorage() {
+            const imagesData = uploadedImages.map(img => ({
+                name: img.name,
+                data: img.data
+            }));
+            localStorage.setItem('uploadedProductImages', JSON.stringify(imagesData));
+        }
+
+        // Загрузка изображений из localStorage
+        function loadImagesFromStorage() {
+            const savedImages = localStorage.getItem('uploadedProductImages');
+            if (savedImages) {
+                const imagesData = JSON.parse(savedImages);
+                uploadedImages = imagesData.map(img => ({
+                    ...img,
+                    url: img.data // Используем data URL для отображения
+                }));
+                updateUploadedImagesDisplay();
+            }
+        }
+
+        // Получение URL изображений для сохранения в товаре
+        function getImageUrls() {
+            // Для демонстрации генерируем имена файлов на основе ID товара
+            const productId = document.getElementById('productId').value;
+            if (!productId) return [];
+
+            // В реальном приложении здесь должна быть логика загрузки на сервер
+            // и получения реальных URL
+            const imageUrls = [];
+            uploadedImages.forEach((img, index) => {
+                // Генерируем имя файла на основе ID товара и индекса
+                const extension = img.name.split('.').pop();
+                const fileName = `photo/${productId}-${index + 1}.${extension}`;
+                imageUrls.push(fileName);
+            });
+
+            return imageUrls;
+        }
+
+        // Загрузка товаров из localStorage
+        function loadProducts() {
+            const products = JSON.parse(localStorage.getItem('adminProducts')) || [];
+            const productsList = document.getElementById('productsList');
+
+            productsList.innerHTML = '';
+
+            if (products.length === 0) {
+                productsList.innerHTML = '<p class="text-muted">Товаров пока нет</p>';
+                return;
+            }
+
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+
+                let imagesHtml = '';
+                if (product.images && product.images.length > 0) {
+                    imagesHtml = `
+                        <div class="image-preview mt-2">
+                            ${product.images.slice(0, 3).map(img =>
+                                `<img src="${img}" alt="Preview" style="width: 60px; height: 60px;">`
+                            ).join('')}
+                            ${product.images.length > 3 ? `<span>+${product.images.length - 3}</span>` : ''}
+                        </div>
+                    `;
+                }
+
+                productCard.innerHTML = `
+                    <h5>${product.name} (ID: ${product.id})</h5>
+                    <p><strong>Цена:</strong> ${product.price} руб.</p>
+                    <p><strong>Коллекция:</strong> ${product.collection}</p>
+                    <p><strong>В наличии:</strong> ${product.inStock} шт.</p>
+                    <p><strong>Всего:</strong> ${product.total} шт.</p>
+                    <p><strong>Предзаказ:</strong> ${product.preorder ? 'Да' : 'Нет'}</p>
+                    <p><strong>Изображений:</strong> ${product.images ? product.images.length : 0}</p>
+                    ${imagesHtml}
+                    <div class="btn-group-sm">
+                        <button class="btn btn-warning btn-sm" onclick="editProduct(${product.id})">Редактировать</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteProduct(${product.id})">Удалить</button>
+                    </div>
+                `;
+                productsList.appendChild(productCard);
+            });
+        }
+
+        // Сохранение товара
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const productId = parseInt(document.getElementById('productId').value);
+
+            // Получаем URL изображений из загруженных файлов и поля URL
+            const uploadedImageUrls = getImageUrls();
+            const urlImages = document.getElementById('productImages').value
+                .split(',')
+                .map(url => url.trim())
+                .filter(url => url);
+
+            const allImages = [...uploadedImageUrls, ...urlImages];
+
+            const product = {
+                id: productId,
+                name: document.getElementById('productName').value,
+                price: parseInt(document.getElementById('productPrice').value),
+                preorder: document.getElementById('preorder').checked,
+                images: allImages,
+                description: document.getElementById('productDescription').value,
+                inStock: parseInt(document.getElementById('inStock').value),
+                total: parseInt(document.getElementById('total').value),
+                collection: document.getElementById('productCollection').value
+            };
+
+            let products = JSON.parse(localStorage.getItem('adminProducts')) || [];
+
+            // Проверяем, существует ли товар с таким ID
+            const existingIndex = products.findIndex(p => p.id === product.id);
+
+            if (existingIndex > -1) {
+                // Обновляем существующий товар
+                products[existingIndex] = product;
+            } else {
+                // Добавляем новый товар
+                products.push(product);
+            }
+
+            localStorage.setItem('adminProducts', JSON.stringify(products));
+
+            // Сохраняем изображения
+            saveImagesToStorage();
+
+            // Показываем уведомление
+            const alert = document.getElementById('successAlert');
+            alert.style.display = 'block';
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 3000);
+
+            // Обновляем список товаров
+            loadProducts();
+
+            // Очищаем форму если это не редактирование
+            if (!currentEditId) {
+                this.reset();
+                uploadedImages = [];
+                updateUploadedImagesDisplay();
+                document.getElementById('urlImagesPreview').innerHTML = '';
+            }
+
+            currentEditId = null;
+        });
+
+        // Редактирование товара
+        function editProduct(id) {
+            const products = JSON.parse(localStorage.getItem('adminProducts')) || [];
+            const product = products.find(p => p.id === id);
+
+            if (product) {
+                currentEditId = id;
+
+                document.getElementById('productId').value = product.id;
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('preorder').checked = product.preorder;
+                document.getElementById('productImages').value = product.images.join(', ');
+                document.getElementById('productDescription').value = product.description;
+                document.getElementById('inStock').value = product.inStock;
+                document.getElementById('total').value = product.total;
+                document.getElementById('productCollection').value = product.collection;
+
+                // Обновляем превью URL изображений
+                updateUrlImagesPreview();
+
+                // Очищаем загруженные изображения при редактировании
+                uploadedImages = [];
+                updateUploadedImagesDisplay();
+
+                // Прокручиваем к форме
+                document.getElementById('productForm').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Удаление товара
+        function deleteProduct(id) {
+            if (confirm('Вы уверены, что хотите удалить этот товар?')) {
+                let products = JSON.parse(localStorage.getItem('adminProducts')) || [];
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('adminProducts', JSON.stringify(products));
+                loadProducts();
+            }
+        }
+
+        // Очистка формы
+        document.getElementById('clearForm').addEventListener('click', function() {
+            document.getElementById('productForm').reset();
+            uploadedImages = [];
+            updateUploadedImagesDisplay();
+            document.getElementById('urlImagesPreview').innerHTML = '';
+            currentEditId = null;
+        });
+
+        // Обновление превью URL изображений
+        function updateUrlImagesPreview() {
+            const imagesInput = document.getElementById('productImages').value;
+            const preview = document.getElementById('urlImagesPreview');
+            preview.innerHTML = '';
+
+            if (imagesInput) {
+                const imageUrls = imagesInput.split(',').map(url => url.trim());
+                imageUrls.forEach(url => {
+                    if (url) {
+                        const img = document.createElement('img');
+                        img.src = url;
+                        img.alt = 'Preview';
+                        img.onerror = function() {
+                            this.style.display = 'none';
+                        };
+                        preview.appendChild(img);
+                    }
+                });
+            }
+        }
+
+        // Слушатель изменения поля URL изображений
+        document.getElementById('productImages').addEventListener('input', updateUrlImagesPreview);
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            initFileUpload();
+            loadImagesFromStorage();
+            loadProducts();
+        });
+    </script>
+</body>
+</html>
